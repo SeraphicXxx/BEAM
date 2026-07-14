@@ -19,6 +19,15 @@ public class TransactionAdapter extends RecyclerView.Adapter<TransactionAdapter.
 
     private List<Transaction> transactions = new ArrayList<>();
     private final SimpleDateFormat dateFormat = new SimpleDateFormat("MMM dd, yyyy", Locale.getDefault());
+    private OnTransactionLongClickListener longClickListener;
+
+    public interface OnTransactionLongClickListener {
+        void onTransactionLongClick(Transaction transaction);
+    }
+
+    public void setOnTransactionLongClickListener(OnTransactionLongClickListener listener) {
+        this.longClickListener = listener;
+    }
 
     public void setTransactions(List<Transaction> transactions) {
         this.transactions = transactions;
@@ -46,6 +55,14 @@ public class TransactionAdapter extends RecyclerView.Adapter<TransactionAdapter.
         int color = transaction.getType().equals("EXPENSE") ? 
                 R.color.expense_red : R.color.income_green;
         holder.tvAmount.setTextColor(ContextCompat.getColor(holder.itemView.getContext(), color));
+
+        holder.itemView.setOnLongClickListener(v -> {
+            if (longClickListener != null) {
+                longClickListener.onTransactionLongClick(transaction);
+                return true;
+            }
+            return false;
+        });
     }
 
     @Override

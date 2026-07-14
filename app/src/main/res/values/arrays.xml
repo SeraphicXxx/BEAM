@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string-array name="transaction_categories">
+        <item>Savings</item>
         <item>Food &amp; Drinks</item>
         <item>Transport</item>
         <item>Shopping</item>
@@ -8,7 +9,6 @@
         <item>Bills</item>
         <item>Health</item>
         <item>Education</item>
-        <item>Investment</item>
         <item>Others</item>
     </string-array>
 </resources>

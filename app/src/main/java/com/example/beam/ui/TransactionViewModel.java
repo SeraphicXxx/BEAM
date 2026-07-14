@@ -16,6 +16,7 @@ public class TransactionViewModel extends AndroidViewModel {
     private LiveData<Double> totalIncome;
     private LiveData<Double> totalExpense;
     private LiveData<List<CategorySpending>> expenseByCategory;
+    private LiveData<Double> onlySavings;
     private MediatorLiveData<Double> totalBalance = new MediatorLiveData<>();
 
     public TransactionViewModel(@NonNull Application application) {
@@ -25,19 +26,25 @@ public class TransactionViewModel extends AndroidViewModel {
         totalIncome = repository.getTotalIncome();
         totalExpense = repository.getTotalExpense();
         expenseByCategory = repository.getExpenseByCategory();
+        onlySavings = repository.getOnlySavings();
 
-        totalBalance.addSource(totalIncome, income -> combine(income, totalExpense.getValue()));
-        totalBalance.addSource(totalExpense, expense -> combine(totalIncome.getValue(), expense));
+        // Total Balance (Cash on Hand) = Total Savings added - Total Expenses
+        totalBalance.addSource(onlySavings, savings -> combine(savings, totalExpense.getValue()));
+        totalBalance.addSource(totalExpense, expense -> combine(onlySavings.getValue(), expense));
     }
 
-    private void combine(Double income, Double expense) {
-        double inc = income != null ? income : 0.0;
-        double exp = expense != null ? expense : 0.0;
-        totalBalance.setValue(inc - exp);
+    private void combine(Double savings, Double expense) {
+        double s = savings != null ? savings : 0.0;
+        double e = expense != null ? expense : 0.0;
+        totalBalance.setValue(s - e);
     }
 
     public void insert(Transaction transaction) {
         repository.insert(transaction);
+    }
+
+    public void delete(Transaction transaction) {
+        repository.delete(transaction);
     }
 
     public LiveData<List<Transaction>> getAllTransactions() {
@@ -54,6 +61,10 @@ public class TransactionViewModel extends AndroidViewModel {
 
     public LiveData<Double> getTotalBalance() {
         return totalBalance;
+    }
+
+    public LiveData<Double> getOnlySavings() {
+        return onlySavings;
     }
 
     public LiveData<List<CategorySpending>> getExpenseByCategory() {

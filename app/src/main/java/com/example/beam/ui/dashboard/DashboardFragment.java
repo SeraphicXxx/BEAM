@@ -1,10 +1,12 @@
 package com.example.beam.ui.dashboard;
 
+import android.app.AlertDialog;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
+import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
@@ -12,6 +14,7 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import com.example.beam.R;
+import com.example.beam.data.Transaction;
 import com.example.beam.ui.TransactionViewModel;
 import java.util.Locale;
 
@@ -43,6 +46,8 @@ public class DashboardFragment extends Fragment {
 
         viewModel = new ViewModelProvider(requireActivity()).get(TransactionViewModel.class);
 
+        adapter.setOnTransactionLongClickListener(this::showDeleteDialog);
+
         viewModel.getAllTransactions().observe(getViewLifecycleOwner(), transactions -> {
             adapter.setTransactions(transactions);
         });
@@ -61,5 +66,17 @@ public class DashboardFragment extends Fragment {
             double value = balance != null ? balance : 0.0;
             tvBalance.setText(String.format(Locale.getDefault(), "₱%.2f", value));
         });
+    }
+
+    private void showDeleteDialog(Transaction transaction) {
+        new AlertDialog.Builder(requireContext())
+                .setTitle("Delete Transaction")
+                .setMessage("Are you sure you want to delete this record?")
+                .setPositiveButton("Delete", (dialog, which) -> {
+                    viewModel.delete(transaction);
+                    Toast.makeText(getContext(), "Transaction deleted", Toast.LENGTH_SHORT).show();
+                })
+                .setNegativeButton("Cancel", null)
+                .show();
     }
 }

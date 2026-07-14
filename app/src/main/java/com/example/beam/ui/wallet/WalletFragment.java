@@ -9,6 +9,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.navigation.Navigation;
 import com.example.beam.R;
 import com.example.beam.ui.TransactionViewModel;
 import java.util.Locale;
@@ -36,6 +37,10 @@ public class WalletFragment extends Fragment {
         transactionViewModel.getTotalBalance().observe(getViewLifecycleOwner(), balance -> {
             double value = balance != null ? balance : 0.0;
             tvBalance.setText(String.format(Locale.getDefault(), "₱%.2f", value));
+        });
+
+        view.findViewById(R.id.btnRecordTransaction).setOnClickListener(v -> {
+            Navigation.findNavController(v).navigate(R.id.addTransactionFragment);
         });
     }
 }
