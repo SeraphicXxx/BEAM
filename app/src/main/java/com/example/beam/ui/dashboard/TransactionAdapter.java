@@ -38,7 +38,7 @@ public class TransactionAdapter extends RecyclerView.Adapter<TransactionAdapter.
         holder.tvTitle.setText(transaction.getTitle());
         holder.tvDate.setText(dateFormat.format(new Date(transaction.getDate())));
         
-        String amountText = String.format(Locale.getDefault(), "%s$%.2f", 
+        String amountText = String.format(Locale.getDefault(), "%s₱%.2f",
                 transaction.getType().equals("EXPENSE") ? "-" : "+", 
                 transaction.getAmount());
         holder.tvAmount.setText(amountText);

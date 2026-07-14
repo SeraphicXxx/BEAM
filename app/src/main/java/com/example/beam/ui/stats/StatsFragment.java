@@ -54,17 +54,17 @@ public class StatsFragment extends Fragment {
 
         viewModel.getTotalIncome().observe(getViewLifecycleOwner(), income -> {
             double value = income != null ? income : 0.0;
-            tvIncome.setText(String.format(Locale.getDefault(), "$%.2f", value));
+            tvIncome.setText(String.format(Locale.getDefault(), "₱%.2f", value));
         });
 
         viewModel.getTotalExpense().observe(getViewLifecycleOwner(), expense -> {
             double value = expense != null ? expense : 0.0;
-            tvExpense.setText(String.format(Locale.getDefault(), "$%.2f", value));
+            tvExpense.setText(String.format(Locale.getDefault(), "₱%.2f", value));
         });
 
         viewModel.getTotalBalance().observe(getViewLifecycleOwner(), balance -> {
             double value = balance != null ? balance : 0.0;
-            tvSavings.setText(String.format(Locale.getDefault(), "$%.2f", value));
+            tvSavings.setText(String.format(Locale.getDefault(), "₱%.2f", value));
             
             if (value > 0) {
                 tvAnalysis.setText("Great job! You are saving money this month.");
@@ -94,7 +94,7 @@ public class StatsFragment extends Fragment {
         rlCat1.setVisibility(View.VISIBLE);
         CategorySpending s1 = spendings.get(0);
         tvCat1Name.setText(s1.category);
-        tvCat1Amount.setText(String.format(Locale.getDefault(), "$%.2f", s1.total));
+        tvCat1Amount.setText(String.format(Locale.getDefault(), "₱%.2f", s1.total));
         pbCat1.setProgress((int) ((s1.total / totalExpense) * 100));
 
         // Category 2
@@ -102,7 +102,7 @@ public class StatsFragment extends Fragment {
             rlCat2.setVisibility(View.VISIBLE);
             CategorySpending s2 = spendings.get(1);
             tvCat2Name.setText(s2.category);
-            tvCat2Amount.setText(String.format(Locale.getDefault(), "$%.2f", s2.total));
+            tvCat2Amount.setText(String.format(Locale.getDefault(), "₱%.2f", s2.total));
             pbCat2.setProgress((int) ((s2.total / totalExpense) * 100));
         } else {
             rlCat2.setVisibility(View.GONE);

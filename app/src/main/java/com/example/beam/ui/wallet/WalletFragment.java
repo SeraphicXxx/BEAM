@@ -5,7 +5,6 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
-import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
@@ -36,11 +35,7 @@ public class WalletFragment extends Fragment {
 
         transactionViewModel.getTotalBalance().observe(getViewLifecycleOwner(), balance -> {
             double value = balance != null ? balance : 0.0;
-            tvBalance.setText(String.format(Locale.getDefault(), "$%.2f", value));
-        });
-
-        view.findViewById(R.id.btnAddAccount).setOnClickListener(v -> {
-            Toast.makeText(getContext(), "Adding multiple accounts coming soon", Toast.LENGTH_SHORT).show();
+            tvBalance.setText(String.format(Locale.getDefault(), "₱%.2f", value));
         });
     }
 }

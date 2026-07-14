@@ -70,7 +70,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
                     android:background="@null"
-                    android:hint="$0.00"
+                    android:hint="₱0.00"
                     android:inputType="numberDecimal"
                     android:textColor="@color/text_dark"
                     android:textSize="36sp"

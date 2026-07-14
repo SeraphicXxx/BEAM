@@ -20,7 +20,9 @@
             android:textSize="24sp"
             android:textStyle="bold"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+            app:layout_constraintTop_toTopOf="parent"
+            android:layout_marginTop="30dp"
+            />
 
         <TextView
             android:id="@+id/tvPeriod"
@@ -133,7 +135,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_alignParentEnd="true"
-                        android:text="$0.00"
+                        android:text="₱0.00"
                         android:textColor="@color/income_green"
                         android:textStyle="bold" />
                 </RelativeLayout>
@@ -152,7 +154,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_alignParentEnd="true"
-                        android:text="$0.00"
+                        android:text="₱0.00"
                         android:textColor="@color/expense_red"
                         android:textStyle="bold" />
                 </RelativeLayout>
@@ -178,7 +180,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_alignParentEnd="true"
-                        android:text="$0.00"
+                        android:text="₱0.00"
                         android:textColor="@color/pink_primary"
                         android:textSize="18sp"
                         android:textStyle="bold" />
@@ -211,14 +213,14 @@
             <!-- Category Item 1 -->
             <RelativeLayout android:id="@+id/rlCat1" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="16dp" android:visibility="gone">
                 <TextView android:id="@+id/tvCat1Name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Food &amp; Drinks" android:textColor="@color/text_dark" android:textStyle="bold"/>
-                <TextView android:id="@+id/tvCat1Amount" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:text="$0.00" android:textColor="@color/text_dark"/>
+                <TextView android:id="@+id/tvCat1Amount" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:text="₱0.00" android:textColor="@color/text_dark"/>
                 <ProgressBar android:id="@+id/pbCat1" android:layout_width="match_parent" android:layout_height="8dp" android:layout_below="@id/tvCat1Name" android:layout_marginTop="8dp" style="@android:style/Widget.ProgressBar.Horizontal" android:progress="0" android:progressTint="@color/pink_primary" android:progressBackgroundTint="@color/divider_light"/>
             </RelativeLayout>
 
             <!-- Category Item 2 -->
             <RelativeLayout android:id="@+id/rlCat2" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="16dp" android:visibility="gone">
                 <TextView android:id="@+id/tvCat2Name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Transport" android:textColor="@color/text_dark" android:textStyle="bold"/>
-                <TextView android:id="@+id/tvCat2Amount" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:text="$0.00" android:textColor="@color/text_dark"/>
+                <TextView android:id="@+id/tvCat2Amount" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:text="₱0.00" android:textColor="@color/text_dark"/>
                 <ProgressBar android:id="@+id/pbCat2" android:layout_width="match_parent" android:layout_height="8dp" android:layout_below="@id/tvCat2Name" android:layout_marginTop="8dp" style="@android:style/Widget.ProgressBar.Horizontal" android:progress="0" android:progressTint="@color/pink_dusty" android:progressBackgroundTint="@color/divider_light"/>
             </RelativeLayout>
 

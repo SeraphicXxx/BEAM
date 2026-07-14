@@ -49,17 +49,17 @@ public class DashboardFragment extends Fragment {
 
         viewModel.getTotalIncome().observe(getViewLifecycleOwner(), income -> {
             double value = income != null ? income : 0.0;
-            tvIncome.setText(String.format(Locale.getDefault(), "$%.2f", value));
+            tvIncome.setText(String.format(Locale.getDefault(), "₱%.2f", value));
         });
 
         viewModel.getTotalExpense().observe(getViewLifecycleOwner(), expense -> {
             double value = expense != null ? expense : 0.0;
-            tvExpense.setText(String.format(Locale.getDefault(), "$%.2f", value));
+            tvExpense.setText(String.format(Locale.getDefault(), "₱%.2f", value));
         });
 
         viewModel.getTotalBalance().observe(getViewLifecycleOwner(), balance -> {
             double value = balance != null ? balance : 0.0;
-            tvBalance.setText(String.format(Locale.getDefault(), "$%.2f", value));
+            tvBalance.setText(String.format(Locale.getDefault(), "₱%.2f", value));
         });
     }
 }
