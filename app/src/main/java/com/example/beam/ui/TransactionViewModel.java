@@ -15,8 +15,8 @@ public class TransactionViewModel extends AndroidViewModel {
     private LiveData<List<Transaction>> allTransactions;
     private LiveData<Double> totalIncome;
     private LiveData<Double> totalExpense;
+    private LiveData<Double> totalSavings;
     private LiveData<List<CategorySpending>> expenseByCategory;
-    private LiveData<Double> onlySavings;
     private MediatorLiveData<Double> totalBalance = new MediatorLiveData<>();
 
     public TransactionViewModel(@NonNull Application application) {
@@ -25,26 +25,36 @@ public class TransactionViewModel extends AndroidViewModel {
         allTransactions = repository.getAllTransactions();
         totalIncome = repository.getTotalIncome();
         totalExpense = repository.getTotalExpense();
+        totalSavings = repository.getTotalSavings();
         expenseByCategory = repository.getExpenseByCategory();
-        onlySavings = repository.getOnlySavings();
 
-        // Total Balance (Cash on Hand) = Total Savings added - Total Expenses
-        totalBalance.addSource(onlySavings, savings -> combine(savings, totalExpense.getValue()));
-        totalBalance.addSource(totalExpense, expense -> combine(onlySavings.getValue(), expense));
+        // Available Balance = Total Income - Total Expenses - Total Savings
+        totalBalance.addSource(totalIncome, income -> computeBalance());
+        totalBalance.addSource(totalExpense, expense -> computeBalance());
+        totalBalance.addSource(totalSavings, savings -> computeBalance());
     }
 
-    private void combine(Double savings, Double expense) {
-        double s = savings != null ? savings : 0.0;
-        double e = expense != null ? expense : 0.0;
-        totalBalance.setValue(s - e);
+    private void computeBalance() {
+        double income = totalIncome.getValue() != null ? totalIncome.getValue() : 0.0;
+        double expense = totalExpense.getValue() != null ? totalExpense.getValue() : 0.0;
+        double savings = totalSavings.getValue() != null ? totalSavings.getValue() : 0.0;
+        totalBalance.setValue(income - expense - savings);
     }
 
     public void insert(Transaction transaction) {
         repository.insert(transaction);
     }
 
+    public void update(Transaction transaction) {
+        repository.update(transaction);
+    }
+
     public void delete(Transaction transaction) {
         repository.delete(transaction);
+    }
+
+    public void deleteAll() {
+        repository.deleteAll();
     }
 
     public LiveData<List<Transaction>> getAllTransactions() {
@@ -59,12 +69,12 @@ public class TransactionViewModel extends AndroidViewModel {
         return totalExpense;
     }
 
-    public LiveData<Double> getTotalBalance() {
-        return totalBalance;
+    public LiveData<Double> getTotalSavings() {
+        return totalSavings;
     }
 
-    public LiveData<Double> getOnlySavings() {
-        return onlySavings;
+    public LiveData<Double> getTotalBalance() {
+        return totalBalance;
     }
 
     public LiveData<List<CategorySpending>> getExpenseByCategory() {

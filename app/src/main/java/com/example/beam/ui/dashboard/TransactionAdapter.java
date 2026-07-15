@@ -3,6 +3,7 @@ package com.example.beam.ui.dashboard;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.core.content.ContextCompat;
@@ -19,14 +20,15 @@ public class TransactionAdapter extends RecyclerView.Adapter<TransactionAdapter.
 
     private List<Transaction> transactions = new ArrayList<>();
     private final SimpleDateFormat dateFormat = new SimpleDateFormat("MMM dd, yyyy", Locale.getDefault());
-    private OnTransactionLongClickListener longClickListener;
+    private OnTransactionActionListener listener;
 
-    public interface OnTransactionLongClickListener {
-        void onTransactionLongClick(Transaction transaction);
+    public interface OnTransactionActionListener {
+        void onDelete(Transaction transaction);
+        void onEdit(Transaction transaction);
     }
 
-    public void setOnTransactionLongClickListener(OnTransactionLongClickListener listener) {
-        this.longClickListener = listener;
+    public void setOnTransactionActionListener(OnTransactionActionListener listener) {
+        this.listener = listener;
     }
 
     public void setTransactions(List<Transaction> transactions) {
@@ -47,21 +49,29 @@ public class TransactionAdapter extends RecyclerView.Adapter<TransactionAdapter.
         holder.tvTitle.setText(transaction.getTitle());
         holder.tvDate.setText(dateFormat.format(new Date(transaction.getDate())));
         
-        String amountText = String.format(Locale.getDefault(), "%s₱%.2f",
-                transaction.getType().equals("EXPENSE") ? "-" : "+", 
-                transaction.getAmount());
-        holder.tvAmount.setText(amountText);
-        
-        int color = transaction.getType().equals("EXPENSE") ? 
-                R.color.expense_red : R.color.income_green;
-        holder.tvAmount.setTextColor(ContextCompat.getColor(holder.itemView.getContext(), color));
+        String prefix = "";
+        int colorRes = R.color.text_dark;
 
-        holder.itemView.setOnLongClickListener(v -> {
-            if (longClickListener != null) {
-                longClickListener.onTransactionLongClick(transaction);
-                return true;
-            }
-            return false;
+        if ("INCOME".equals(transaction.getType())) {
+            prefix = "+";
+            colorRes = R.color.income_green;
+        } else if ("EXPENSE".equals(transaction.getType())) {
+            prefix = "-";
+            colorRes = R.color.expense_red;
+        } else if ("SAVINGS".equals(transaction.getType())) {
+            prefix = "-";
+            colorRes = R.color.pink_primary; // Savings also subtracts from balance
+        }
+
+        holder.tvAmount.setText(String.format(Locale.getDefault(), "%s₱%.2f", prefix, transaction.getAmount()));
+        holder.tvAmount.setTextColor(ContextCompat.getColor(holder.itemView.getContext(), colorRes));
+
+        holder.btnDelete.setOnClickListener(v -> {
+            if (listener != null) listener.onDelete(transaction);
+        });
+
+        holder.itemView.setOnClickListener(v -> {
+            if (listener != null) listener.onEdit(transaction);
         });
     }
 
@@ -72,12 +82,14 @@ public class TransactionAdapter extends RecyclerView.Adapter<TransactionAdapter.
 
     static class TransactionViewHolder extends RecyclerView.ViewHolder {
         TextView tvTitle, tvDate, tvAmount;
+        ImageView btnDelete;
 
         public TransactionViewHolder(@NonNull View itemView) {
             super(itemView);
             tvTitle = itemView.findViewById(R.id.tvTransactionTitle);
             tvDate = itemView.findViewById(R.id.tvTransactionDate);
             tvAmount = itemView.findViewById(R.id.tvTransactionAmount);
+            btnDelete = itemView.findViewById(R.id.btnDelete);
         }
     }
 }

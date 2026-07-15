@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/cream_background"
@@ -26,7 +27,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="48dp"
             android:fontFamily="sans-serif-medium"
-            android:text="My Profile"
+            android:text="@string/profile_title"
             android:textColor="@color/white"
             android:textSize="20sp"
             app:layout_constraintEnd_toEndOf="parent"
@@ -67,7 +68,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
-                    android:text="Alex Thompson"
+                    android:text="User Name"
                     android:textColor="@color/text_dark"
                     android:textSize="22sp"
                     android:textStyle="bold"
@@ -79,7 +80,7 @@
                     android:id="@+id/tvUserEmail"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="alex.t@beam.com"
+                    android:text="user@email.com"
                     android:textColor="@color/text_muted"
                     android:textSize="14sp"
                     app:layout_constraintEnd_toEndOf="parent"
@@ -93,7 +94,7 @@
                     android:layout_marginTop="16dp"
                     android:paddingHorizontal="24dp"
                     android:paddingVertical="8dp"
-                    android:text="Edit Profile"
+                    android:text="@string/profile_edit"
                     android:textColor="@color/pink_primary"
                     android:textStyle="bold"
                     android:background="@drawable/bg_input_underline"
@@ -118,7 +119,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="12dp"
-                android:text="Settings"
+                android:text="@string/profile_settings_label"
                 android:textColor="@color/text_muted"
                 android:textSize="12sp"
                 android:textStyle="bold"
@@ -135,21 +136,48 @@
                     android:layout_height="wrap_content"
                     android:orientation="vertical">
 
-                    <TextView
-                        style="@style/ProfileMenuItem"
-                        android:text="Connected Accounts" />
+                    <RelativeLayout
+                        android:id="@+id/itemDarkMode"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="?attr/selectableItemBackground"
+                        android:padding="16dp">
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/profile_dark_mode"
+                            android:textColor="@color/text_dark"
+                            android:textSize="16sp"
+                            android:layout_centerVertical="true"/>
+                        <androidx.appcompat.widget.SwitchCompat
+                            android:id="@+id/switchDarkMode"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_alignParentEnd="true"
+                            android:layout_centerVertical="true"/>
+                    </RelativeLayout>
+
                     <View style="@style/ProfileMenuDivider" />
+
                     <TextView
+                        android:id="@+id/itemNotifications"
                         style="@style/ProfileMenuItem"
-                        android:text="Notifications" />
+                        android:text="@string/profile_notifications" />
+
                     <View style="@style/ProfileMenuDivider" />
+
                     <TextView
+                        android:id="@+id/itemSecurity"
                         style="@style/ProfileMenuItem"
-                        android:text="Privacy and Security" />
+                        android:text="@string/profile_security" />
+
                     <View style="@style/ProfileMenuDivider" />
+
                     <TextView
+                        android:id="@+id/itemClearData"
                         style="@style/ProfileMenuItem"
-                        android:text="Help Support" />
+                        android:text="Clear All Transactions"
+                        android:textColor="@color/expense_red" />
 
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
@@ -161,7 +189,7 @@
                 android:layout_marginTop="24dp"
                 android:background="@drawable/bg_button_gradient"
                 android:gravity="center"
-                android:text="Logout"
+                android:text="@string/profile_logout"
                 android:textColor="@color/white"
                 android:textStyle="bold" />
 

@@ -19,7 +19,7 @@ import java.util.Locale;
 public class StatsFragment extends Fragment {
 
     private TransactionViewModel viewModel;
-    private TextView tvIncome, tvExpense, tvSavings, tvAnalysis;
+    private TextView tvIncome, tvExpense, tvSavings, tvBalance, tvAnalysis;
     private ProgressBar pbCat1, pbCat2;
     private TextView tvCat1Name, tvCat1Amount, tvCat2Name, tvCat2Amount;
     private View rlCat1, rlCat2;
@@ -38,6 +38,7 @@ public class StatsFragment extends Fragment {
         tvIncome = view.findViewById(R.id.tvStatsIncome);
         tvExpense = view.findViewById(R.id.tvStatsExpense);
         tvSavings = view.findViewById(R.id.tvStatsSavings);
+        tvBalance = view.findViewById(R.id.tvStatsBalance);
         tvAnalysis = view.findViewById(R.id.tvAnalysisText);
 
         tvCat1Name = view.findViewById(R.id.tvCat1Name);
@@ -62,14 +63,19 @@ public class StatsFragment extends Fragment {
             tvExpense.setText(String.format(Locale.getDefault(), "₱%.2f", value));
         });
 
+        viewModel.getTotalSavings().observe(getViewLifecycleOwner(), savings -> {
+            double value = savings != null ? savings : 0.0;
+            tvSavings.setText(String.format(Locale.getDefault(), "₱%.2f", value));
+        });
+
         viewModel.getTotalBalance().observe(getViewLifecycleOwner(), balance -> {
             double value = balance != null ? balance : 0.0;
-            tvSavings.setText(String.format(Locale.getDefault(), "₱%.2f", value));
+            tvBalance.setText(String.format(Locale.getDefault(), "₱%.2f", value));
             
             if (value > 0) {
-                tvAnalysis.setText("Great job! You are saving money this month.");
+                tvAnalysis.setText("Great job! You have a positive balance.");
             } else if (value < 0) {
-                tvAnalysis.setText("Watch out! Your expenses are higher than your income.");
+                tvAnalysis.setText("Budget alert: Your spending exceeds your income.");
             } else {
                 tvAnalysis.setText("Tracking your spending trends...");
             }
@@ -90,14 +96,14 @@ public class StatsFragment extends Fragment {
 
         if (totalExpense == 0) return;
 
-        // Category 1
+        // Top Category 1
         rlCat1.setVisibility(View.VISIBLE);
         CategorySpending s1 = spendings.get(0);
         tvCat1Name.setText(s1.category);
         tvCat1Amount.setText(String.format(Locale.getDefault(), "₱%.2f", s1.total));
         pbCat1.setProgress((int) ((s1.total / totalExpense) * 100));
 
-        // Category 2
+        // Top Category 2
         if (spendings.size() > 1) {
             rlCat2.setVisibility(View.VISIBLE);
             CategorySpending s2 = spendings.get(1);

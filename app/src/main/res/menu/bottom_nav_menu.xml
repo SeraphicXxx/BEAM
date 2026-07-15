@@ -10,8 +10,10 @@
         android:title="Stats" />
     <item
         android:id="@+id/placeholder"
-        android:title=""
-        android:enabled="false" />
+        android:checkable="false"
+        android:enabled="false"
+        android:icon="@android:color/transparent"
+        android:title="" />
     <item
         android:id="@+id/walletFragment"
         android:icon="@android:drawable/ic_menu_manage"

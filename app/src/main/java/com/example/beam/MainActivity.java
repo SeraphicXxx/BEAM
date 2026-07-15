@@ -6,6 +6,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.navigation.NavController;
 import androidx.navigation.fragment.NavHostFragment;
 import androidx.navigation.ui.NavigationUI;
+import com.google.android.material.bottomappbar.BottomAppBar;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
@@ -21,19 +22,36 @@ public class MainActivity extends AppCompatActivity {
         NavController navController = navHostFragment.getNavController();
 
         BottomNavigationView bottomNav = findViewById(R.id.bottomNav);
+        BottomAppBar bottomAppBar = findViewById(R.id.bottomAppBar);
         FloatingActionButton fab = findViewById(R.id.fabAddTransaction);
 
-        NavigationUI.setupWithNavController(bottomNav, navController);
+        // Handle placeholder item selection
+        bottomNav.setOnItemSelectedListener(item -> {
+            if (item.getItemId() == R.id.placeholder) {
+                return false;
+            }
+            return NavigationUI.onNavDestinationSelected(item, navController);
+        });
 
-        // Hide bottom nav and FAB on the login and signup screens
+        // Sync menu state and handle visibility
         navController.addOnDestinationChangedListener((controller, destination, arguments) -> {
             int id = destination.getId();
-            if (id == R.id.loginFragment || id == R.id.signupFragment) {
-                bottomNav.setVisibility(View.GONE);
-                fab.setVisibility(View.GONE);
+            
+            if (bottomNav.getMenu().findItem(id) != null) {
+                bottomNav.getMenu().findItem(id).setChecked(true);
+            }
+
+            // Professional visibility transitions
+            if (id == R.id.loginFragment || id == R.id.signupFragment || id == R.id.addTransactionFragment) {
+                fab.hide();
+                if (id == R.id.loginFragment || id == R.id.signupFragment) {
+                    bottomAppBar.setVisibility(View.GONE);
+                } else {
+                    bottomAppBar.setVisibility(View.VISIBLE);
+                }
             } else {
-                bottomNav.setVisibility(View.VISIBLE);
-                fab.setVisibility(View.VISIBLE);
+                bottomAppBar.setVisibility(View.VISIBLE);
+                fab.show();
             }
         });
 

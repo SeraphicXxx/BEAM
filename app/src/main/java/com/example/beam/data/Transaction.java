@@ -12,7 +12,7 @@ public class Transaction {
     private double amount;
     private String category;
     private long date;
-    private String type; // "INCOME" or "EXPENSE"
+    private String type; // "INCOME", "EXPENSE", or "SAVINGS"
 
     public Transaction(String title, double amount, String category, long date, String type) {
         this.title = title;

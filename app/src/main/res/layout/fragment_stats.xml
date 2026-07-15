@@ -15,32 +15,31 @@
             android:id="@+id/tvStatsTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginTop="30dp"
             android:text="Financial Analysis"
             android:textColor="@color/text_dark"
             android:textSize="24sp"
             android:textStyle="bold"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            android:layout_marginTop="30dp"
-            />
+            app:layout_constraintTop_toTopOf="parent" />
 
         <TextView
             android:id="@+id/tvPeriod"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:text="Current Month"
+            android:text="Monthly Performance"
             android:textColor="@color/pink_primary"
             android:textStyle="bold"
             android:textSize="14sp"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/tvStatsTitle" />
 
-        <!-- Spending Card -->
+        <!-- Mock Chart Representation -->
         <androidx.cardview.widget.CardView
             android:id="@+id/cardChartPlaceholder"
             android:layout_width="0dp"
-            android:layout_height="220dp"
+            android:layout_height="200dp"
             android:layout_marginTop="24dp"
             app:cardCornerRadius="24dp"
             app:cardElevation="4dp"
@@ -58,14 +57,13 @@
                     android:id="@+id/tvChartTitle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Spending Pattern"
+                    android:text="Cash Flow Overview"
                     android:textColor="@color/text_dark"
                     android:textSize="16sp"
                     android:textStyle="bold"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
 
-                <!-- Mock Chart Representation -->
                 <View
                     android:layout_width="0dp"
                     android:layout_height="0dp"
@@ -112,7 +110,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Monthly Summary"
+                    android:text="Totals Breakdown"
                     android:textColor="@color/text_dark"
                     android:textStyle="bold" />
 
@@ -122,6 +120,7 @@
                     android:layout_marginVertical="12dp"
                     android:background="@color/divider_light" />
 
+                <!-- Income -->
                 <RelativeLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content">
@@ -140,6 +139,7 @@
                         android:textStyle="bold" />
                 </RelativeLayout>
 
+                <!-- Expenses -->
                 <RelativeLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -159,22 +159,16 @@
                         android:textStyle="bold" />
                 </RelativeLayout>
 
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:layout_marginVertical="12dp"
-                    android:background="@color/divider_light" />
-
+                <!-- Savings -->
                 <RelativeLayout
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content">
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp">
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Net Savings"
-                        android:textColor="@color/text_dark"
-                        android:textSize="16sp"
-                        android:textStyle="bold" />
+                        android:text="Total Savings"
+                        android:textColor="@color/text_muted" />
                     <TextView
                         android:id="@+id/tvStatsSavings"
                         android:layout_width="wrap_content"
@@ -182,6 +176,33 @@
                         android:layout_alignParentEnd="true"
                         android:text="₱0.00"
                         android:textColor="@color/pink_primary"
+                        android:textStyle="bold" />
+                </RelativeLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginVertical="12dp"
+                    android:background="@color/divider_light" />
+
+                <!-- Balance -->
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Available Balance"
+                        android:textColor="@color/text_dark"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+                    <TextView
+                        android:id="@+id/tvStatsBalance"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentEnd="true"
+                        android:text="₱0.00"
+                        android:textColor="@color/text_dark"
                         android:textSize="18sp"
                         android:textStyle="bold" />
                 </RelativeLayout>
@@ -210,16 +231,15 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/tvTopCategoriesLabel">
 
-            <!-- Category Item 1 -->
+            <!-- Category items will be added here dynamically or kept as placeholders -->
             <RelativeLayout android:id="@+id/rlCat1" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="16dp" android:visibility="gone">
-                <TextView android:id="@+id/tvCat1Name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Food &amp; Drinks" android:textColor="@color/text_dark" android:textStyle="bold"/>
+                <TextView android:id="@+id/tvCat1Name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Category" android:textColor="@color/text_dark" android:textStyle="bold"/>
                 <TextView android:id="@+id/tvCat1Amount" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:text="₱0.00" android:textColor="@color/text_dark"/>
                 <ProgressBar android:id="@+id/pbCat1" android:layout_width="match_parent" android:layout_height="8dp" android:layout_below="@id/tvCat1Name" android:layout_marginTop="8dp" style="@android:style/Widget.ProgressBar.Horizontal" android:progress="0" android:progressTint="@color/pink_primary" android:progressBackgroundTint="@color/divider_light"/>
             </RelativeLayout>
 
-            <!-- Category Item 2 -->
             <RelativeLayout android:id="@+id/rlCat2" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="16dp" android:visibility="gone">
-                <TextView android:id="@+id/tvCat2Name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Transport" android:textColor="@color/text_dark" android:textStyle="bold"/>
+                <TextView android:id="@+id/tvCat2Name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Category" android:textColor="@color/text_dark" android:textStyle="bold"/>
                 <TextView android:id="@+id/tvCat2Amount" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:text="₱0.00" android:textColor="@color/text_dark"/>
                 <ProgressBar android:id="@+id/pbCat2" android:layout_width="match_parent" android:layout_height="8dp" android:layout_below="@id/tvCat2Name" android:layout_marginTop="8dp" style="@android:style/Widget.ProgressBar.Horizontal" android:progress="0" android:progressTint="@color/pink_dusty" android:progressBackgroundTint="@color/divider_light"/>
             </RelativeLayout>
