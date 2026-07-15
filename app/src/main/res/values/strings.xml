@@ -1,6 +1,6 @@
 <resources>
     <string name="app_name">BEAM</string>
-    <string name="dashboard_overview_title">Your Beam Overview</string>
+    <string name="dashboard_overview_title">Your BEAM Overview</string>
     <string name="dashboard_available_balance">Available Balance</string>
     <string name="dashboard_zero_amount">₱0.00</string>
     <string name="dashboard_income">Income</string>

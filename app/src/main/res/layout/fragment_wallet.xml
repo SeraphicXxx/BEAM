@@ -65,7 +65,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Total Cash"
+                    android:text="Total Savings"
                     android:textColor="@color/text_on_pink"
                     android:textSize="14sp"
                     app:layout_constraintStart_toStartOf="parent"
@@ -86,7 +86,7 @@
                     android:layout_centerVertical="true" />
 
                 <TextView
-                    android:id="@+id/tvCardBalance"
+                    android:id="@+id/tvSavingsValue"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"

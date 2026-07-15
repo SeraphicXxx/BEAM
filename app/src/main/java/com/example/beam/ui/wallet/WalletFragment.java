@@ -11,13 +11,14 @@ import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.Navigation;
 import com.example.beam.R;
+import com.example.beam.data.TransactionDao;
 import com.example.beam.ui.TransactionViewModel;
 import java.util.Locale;
 
 public class WalletFragment extends Fragment {
 
-    private TransactionViewModel transactionViewModel;
-    private TextView tvBalance;
+    private TransactionViewModel viewModel;
+    private TextView tvSavings;
 
     @Nullable
     @Override
@@ -30,17 +31,13 @@ public class WalletFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        tvBalance = view.findViewById(R.id.tvCardBalance);
+        tvSavings = view.findViewById(R.id.tvSavingsValue);
 
-        transactionViewModel = new ViewModelProvider(requireActivity()).get(TransactionViewModel.class);
-
-        transactionViewModel.getTotalBalance().observe(getViewLifecycleOwner(), balance -> {
-            double value = balance != null ? balance : 0.0;
-            tvBalance.setText(String.format(Locale.getDefault(), "₱%.2f", value));
+        viewModel = new ViewModelProvider(requireActivity()).get(TransactionViewModel.class);
+        viewModel.getTotalSavings().observe(getViewLifecycleOwner(), savings -> {
+            double value = savings != null ? savings : 0.0;
+            tvSavings.setText(String.format(Locale.getDefault(), "₱%.2f", value));
         });
 
-        view.findViewById(R.id.btnRecordTransaction).setOnClickListener(v -> {
-            Navigation.findNavController(v).navigate(R.id.addTransactionFragment);
-        });
     }
 }
