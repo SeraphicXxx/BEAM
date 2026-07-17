@@ -34,6 +34,9 @@ public interface TransactionDao {
     @Query("SELECT SUM(amount) FROM transactions WHERE type = 'SAVINGS'")
     LiveData<Double> getTotalSavings();
 
+    @Query("SELECT SUM(amount) FROM transactions WHERE type = 'SPEND_SAVINGS'")
+    LiveData<Double> getTotalSpendSavings();
+
     @Query("SELECT category, SUM(amount) as total FROM transactions WHERE type = 'EXPENSE' GROUP BY category ORDER BY total DESC")
     LiveData<List<CategorySpending>> getExpenseByCategory();
 }

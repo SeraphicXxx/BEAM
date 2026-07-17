@@ -7,19 +7,52 @@
     <string name="dashboard_expenses">Expenses</string>
     <string name="dashboard_savings">Savings</string>
     <string name="dashboard_recent_transactions">Recent Transactions</string>
+    <string name="dashboard_transactions_for">Transactions for %1$s</string>
     <string name="add_transaction">Add Transaction</string>
+
+    <!-- Stats Strings -->
+    <string name="stats_title">Financial Analysis</string>
+    <string name="stats_subtitle">Your money insights at a glance</string>
+    <string name="stats_total_net_worth">Total Net Worth</string>
+    <string name="stats_spending_breakdown">Spending Breakdown</string>
+    <string name="stats_no_data">No transaction history yet.</string>
+    <string name="stats_default_insight">You\'re doing great! Keep tracking your expenses.</string>
+    <string name="stats_positive_balance">Great job! You have a positive balance.</string>
+    <string name="stats_negative_balance">Budget alert: Your spending exceeds your income.</string>
+    <string name="stats_tracking">Tracking your spending trends...</string>
+    <string name="stats_history_for">History for %1$s</string>
+
+    <!-- Filter Strings -->
+    <string name="filter_all">All</string>
+    <string name="filter_income">Income</string>
+    <string name="filter_expenses">Expenses</string>
+    <string name="filter_food">Food</string>
+    <string name="filter_leisure">Leisure</string>
+    <string name="filter_by_date">Filter by date</string>
 
     <!-- Profile Strings -->
     <string name="profile_title">My Profile</string>
     <string name="profile_edit">Edit Profile</string>
     <string name="profile_settings_label">Settings</string>
-    <string name="profile_notifications">Notifications</string>
+    <string name="profile_view_transactions">View All Transactions</string>
     <string name="profile_dark_mode">Dark Mode</string>
     <string name="profile_biometrics">Biometric Login</string>
     <string name="profile_currency">Currency</string>
-    <string name="profile_security">Privacy and Security</string>
+    <string name="profile_history">View All Savings and Spend History</string>
     <string name="profile_logout">Logout</string>
     <string name="profile_clear_data">Clear All Transactions</string>
     <string name="profile_clear_data_confirm">Are you sure you want to delete all transactions? This action cannot be undone.</string>
     <string name="profile_delete_all_success">All transactions cleared</string>
+    <string name="content_desc_profile_pic">Profile Picture</string>
+
+    <!-- Wallet Strings -->
+    <string name="wallet_view_savings_record">View Savings and Spend Record</string>
+    <string name="savings_record_title">Savings &amp; Spend Record</string>
+    <string name="savings_record_empty">No savings or spend records found</string>
+
+    <!-- All Transactions Strings -->
+    <string name="all_transactions_title">All Transactions</string>
+    <string name="all_transactions_showing_all">Showing all transactions</string>
+    <string name="all_transactions_filtered">Transactions for %1$s</string>
+    <string name="all_transactions_empty">No transactions found</string>
 </resources>

@@ -59,8 +59,11 @@ public class TransactionAdapter extends RecyclerView.Adapter<TransactionAdapter.
             prefix = "-";
             colorRes = R.color.expense_red;
         } else if ("SAVINGS".equals(transaction.getType())) {
+            prefix = "+";
+            colorRes = R.color.pink_primary;
+        } else if ("SPEND_SAVINGS".equals(transaction.getType())) {
             prefix = "-";
-            colorRes = R.color.pink_primary; // Savings also subtracts from balance
+            colorRes = android.R.color.holo_orange_dark;
         }
 
         holder.tvAmount.setText(String.format(Locale.getDefault(), "%s₱%.2f", prefix, transaction.getAmount()));

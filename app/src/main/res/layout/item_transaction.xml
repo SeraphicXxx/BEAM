@@ -17,7 +17,7 @@
             android:id="@+id/viewIconBg"
             android:layout_width="48dp"
             android:layout_height="48dp"
-            android:background="@drawable/bg_circle_biometric"
+
             android:backgroundTint="@color/divider_light"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"

@@ -20,7 +20,6 @@
         <item name="android:padding">16dp</item>
         <item name="android:textColor">@color/text_dark</item>
         <item name="android:textSize">16sp</item>
-        <item name="android:drawableEnd">@android:drawable/ic_menu_more</item>
         <item name="android:drawableTint">@color/text_muted</item>
         <item name="android:background">?attr/selectableItemBackground</item>
         <item name="android:gravity">center_vertical</item>

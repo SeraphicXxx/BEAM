@@ -15,9 +15,11 @@ public class TransactionViewModel extends AndroidViewModel {
     private LiveData<List<Transaction>> allTransactions;
     private LiveData<Double> totalIncome;
     private LiveData<Double> totalExpense;
-    private LiveData<Double> totalSavings;
+    private LiveData<Double> totalSavingsRaw;
+    private LiveData<Double> totalSpendSavings;
     private LiveData<List<CategorySpending>> expenseByCategory;
     private MediatorLiveData<Double> totalBalance = new MediatorLiveData<>();
+    private MediatorLiveData<Double> netSavings = new MediatorLiveData<>();
 
     public TransactionViewModel(@NonNull Application application) {
         super(application);
@@ -25,20 +27,31 @@ public class TransactionViewModel extends AndroidViewModel {
         allTransactions = repository.getAllTransactions();
         totalIncome = repository.getTotalIncome();
         totalExpense = repository.getTotalExpense();
-        totalSavings = repository.getTotalSavings();
+        totalSavingsRaw = repository.getTotalSavings();
+        totalSpendSavings = repository.getTotalSpendSavings();
         expenseByCategory = repository.getExpenseByCategory();
 
-        // Available Balance = Total Income - Total Expenses - Total Savings
+        // Available Wallet Balance = Total Income - Total Expenses - Total Savings (Money moved to savings)
         totalBalance.addSource(totalIncome, income -> computeBalance());
         totalBalance.addSource(totalExpense, expense -> computeBalance());
-        totalBalance.addSource(totalSavings, savings -> computeBalance());
+        totalBalance.addSource(totalSavingsRaw, savings -> computeBalance());
+
+        // Net Savings = Total Savings - Total Spend Savings
+        netSavings.addSource(totalSavingsRaw, s -> computeNetSavings());
+        netSavings.addSource(totalSpendSavings, ss -> computeNetSavings());
     }
 
     private void computeBalance() {
         double income = totalIncome.getValue() != null ? totalIncome.getValue() : 0.0;
         double expense = totalExpense.getValue() != null ? totalExpense.getValue() : 0.0;
-        double savings = totalSavings.getValue() != null ? totalSavings.getValue() : 0.0;
+        double savings = totalSavingsRaw.getValue() != null ? totalSavingsRaw.getValue() : 0.0;
         totalBalance.setValue(income - expense - savings);
+    }
+
+    private void computeNetSavings() {
+        double savings = totalSavingsRaw.getValue() != null ? totalSavingsRaw.getValue() : 0.0;
+        double spendSavings = totalSpendSavings.getValue() != null ? totalSpendSavings.getValue() : 0.0;
+        netSavings.setValue(savings - spendSavings);
     }
 
     public void insert(Transaction transaction) {
@@ -70,7 +83,7 @@ public class TransactionViewModel extends AndroidViewModel {
     }
 
     public LiveData<Double> getTotalSavings() {
-        return totalSavings;
+        return netSavings;
     }
 
     public LiveData<Double> getTotalBalance() {

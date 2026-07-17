@@ -11,7 +11,6 @@ import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.Navigation;
 import com.example.beam.R;
-import com.example.beam.data.TransactionDao;
 import com.example.beam.ui.TransactionViewModel;
 import java.util.Locale;
 
@@ -32,6 +31,7 @@ public class WalletFragment extends Fragment {
         super.onViewCreated(view, savedInstanceState);
 
         tvSavings = view.findViewById(R.id.tvSavingsValue);
+        View btnViewRecord = view.findViewById(R.id.btnViewRecord);
 
         viewModel = new ViewModelProvider(requireActivity()).get(TransactionViewModel.class);
         viewModel.getTotalSavings().observe(getViewLifecycleOwner(), savings -> {
@@ -39,5 +39,10 @@ public class WalletFragment extends Fragment {
             tvSavings.setText(String.format(Locale.getDefault(), "₱%.2f", value));
         });
 
+        if (btnViewRecord != null) {
+            btnViewRecord.setOnClickListener(v -> {
+                Navigation.findNavController(v).navigate(R.id.action_walletFragment_to_savingsRecordFragment);
+            });
+        }
     }
 }

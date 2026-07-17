@@ -12,6 +12,7 @@ public class TransactionRepository {
     private LiveData<Double> totalIncome;
     private LiveData<Double> totalExpense;
     private LiveData<Double> totalSavings;
+    private LiveData<Double> totalSpendSavings;
     private LiveData<List<CategorySpending>> expenseByCategory;
     private ExecutorService executorService;
 
@@ -22,6 +23,7 @@ public class TransactionRepository {
         totalIncome = transactionDao.getTotalIncome();
         totalExpense = transactionDao.getTotalExpense();
         totalSavings = transactionDao.getTotalSavings();
+        totalSpendSavings = transactionDao.getTotalSpendSavings();
         expenseByCategory = transactionDao.getExpenseByCategory();
         executorService = Executors.newSingleThreadExecutor();
     }
@@ -56,6 +58,10 @@ public class TransactionRepository {
 
     public LiveData<Double> getTotalSavings() {
         return totalSavings;
+    }
+
+    public LiveData<Double> getTotalSpendSavings() {
+        return totalSpendSavings;
     }
 
     public LiveData<List<CategorySpending>> getExpenseByCategory() {

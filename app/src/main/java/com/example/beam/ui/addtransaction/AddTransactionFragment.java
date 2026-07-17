@@ -40,6 +40,7 @@ public class AddTransactionFragment extends Fragment {
     private String[] expenseCategories = {"Food", "Transportation", "Bills", "Shopping", "Entertainment", "Healthcare", "Education", "Others"};
     private String[] incomeCategories = {"Salary", "Allowance", "Freelance", "Business", "Gift", "Others"};
     private String[] savingsCategories = {"Emergency Fund", "Vacation", "Education", "Investment", "Retirement", "General Savings", "Others"};
+    private String[] spendSavingsCategories = {"Emergency Use", "Major Purchase", "Bill Payment", "Others"};
 
     @Nullable
     @Override
@@ -90,6 +91,8 @@ public class AddTransactionFragment extends Fragment {
             categories = incomeCategories;
         } else if (checkedId == R.id.rbSavings) {
             categories = savingsCategories;
+        } else if (checkedId == R.id.rbSpendSavings) {
+            categories = spendSavingsCategories;
         } else {
             categories = expenseCategories;
         }
@@ -109,6 +112,7 @@ public class AddTransactionFragment extends Fragment {
             String type = args.getString("type");
             if ("INCOME".equals(type)) rgType.check(R.id.rbIncome);
             else if ("SAVINGS".equals(type)) rgType.check(R.id.rbSavings);
+            else if ("SPEND_SAVINGS".equals(type)) rgType.check(R.id.rbSpendSavings);
             else rgType.check(R.id.rbExpense);
 
             updateCategories(rgType.getCheckedRadioButtonId());
@@ -156,6 +160,14 @@ public class AddTransactionFragment extends Fragment {
         int checkedId = rgType.getCheckedRadioButtonId();
         if (checkedId == R.id.rbIncome) type = "INCOME";
         else if (checkedId == R.id.rbSavings) type = "SAVINGS";
+        else if (checkedId == R.id.rbSpendSavings) {
+            type = "SPEND_SAVINGS";
+            Double currentSavings = viewModel.getTotalSavings().getValue();
+            if (currentSavings == null || amount > currentSavings) {
+                Toast.makeText(getContext(), "Insufficient savings balance", Toast.LENGTH_SHORT).show();
+                return;
+            }
+        }
         else type = "EXPENSE";
 
         if (spinnerCategory.getSelectedItem() == null) {

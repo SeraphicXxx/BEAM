@@ -48,19 +48,42 @@
         android:id="@+id/walletFragment"
         android:name="com.example.beam.ui.wallet.WalletFragment"
         android:label="Wallet"
-        tools:layout="@layout/fragment_wallet" />
+        tools:layout="@layout/fragment_wallet">
+        <action
+            android:id="@+id/action_walletFragment_to_addTransactionFragment"
+            app:destination="@id/addTransactionFragment" />
+        <action
+            android:id="@+id/action_walletFragment_to_savingsRecordFragment"
+            app:destination="@id/savingsRecordFragment" />
+    </fragment>
 
     <fragment
         android:id="@+id/profileFragment"
         android:name="com.example.beam.ui.profile.ProfileFragment"
         android:label="Profile"
-        tools:layout="@layout/fragment_profile" />
+        tools:layout="@layout/fragment_profile">
+        <action
+            android:id="@+id/action_profileFragment_to_allTransactionsFragment"
+            app:destination="@id/allTransactionsFragment" />
+    </fragment>
 
     <fragment
         android:id="@+id/addTransactionFragment"
         android:name="com.example.beam.ui.addtransaction.AddTransactionFragment"
         android:label="Add Transaction"
         tools:layout="@layout/fragment_add_transaction" />
+
+    <fragment
+        android:id="@+id/allTransactionsFragment"
+        android:name="com.example.beam.ui.profile.AllTransactionsFragment"
+        android:label="All Transactions"
+        tools:layout="@layout/fragment_all_transactions" />
+
+    <fragment
+        android:id="@+id/savingsRecordFragment"
+        android:name="com.example.beam.ui.wallet.SavingsRecordFragment"
+        android:label="Savings Record"
+        tools:layout="@layout/fragment_savings_record" />
 
     <action
         android:id="@+id/action_global_loginFragment"

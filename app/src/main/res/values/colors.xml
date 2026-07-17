@@ -1,21 +1,32 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Core palette from brand image -->
+    <!-- Core Brand - Pink & White Base -->
     <color name="pink_primary">#FF4081</color>
-    <color name="pink_dusty">#E197A6</color>
-    <color name="cream_background">#FFFFFFFF</color>
-
-    <!-- Neutrals -->
+    <color name="pink_soft">#FCE4EC</color>
+    <color name="pink_deep">#AD1457</color>
+    <color name="pink_dusty">#D4A5A5</color>
     <color name="white">#FFFFFFFF</color>
-    <color name="text_dark">#3D2C2E</color>
-    <color name="text_muted">#8A6E72</color>
-    <color name="text_on_pink">#FFFFFFFF</color>
-    <color name="divider_light">#33E197A6</color>
+    <color name="cream_background">#F8F9FA</color> <!-- Clean, modern off-white -->
 
-    <!-- Additional UI Colors -->
+    <!-- Professional Complementary Palette -->
+    <color name="navy_deep">#102A43</color>      <!-- Professional primary text/headings -->
+    <color name="navy_professional">#102A43</color>
+    <color name="slate_blue">#486581</color>     <!-- Secondary text and labels -->
+    <color name="emerald_teal">#00695C</color>   <!-- High-end accent for success/growth -->
+
+    <!-- UI Elements -->
+    <color name="text_dark">#102A43</color>
+    <color name="text_muted">#627D98</color>
+    <color name="text_on_pink">#FFFFFF</color>
+    <color name="divider_light">#D9E2EC</color>
+
+    <!-- Status Colors -->
+    <color name="income_green">#2DAC66</color>
+    <color name="expense_red">#D63031</color>
+
+    <!-- Component Selectors -->
     <color name="nav_selected">#FF4081</color>
-    <color name="nav_unselected">#8A6E72</color>
-    <color name="card_background">#FFFFFF</color>
-    <color name="income_green">#4CAF50</color>
-    <color name="expense_red">#F44336</color>
+    <color name="nav_unselected">#9FB3C8</color>
+    <color name="radio_text_selected">#FFFFFFFF</color>
+    <color name="radio_text_unselected">#486581</color>
 </resources>

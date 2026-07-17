@@ -73,12 +73,13 @@ public class ProfileFragment extends Fragment {
         // Clear All Transactions
         view.findViewById(R.id.itemClearData).setOnClickListener(v -> showClearDataConfirmation());
 
-        // Other settings (Placeholders)
-        view.findViewById(R.id.itemNotifications).setOnClickListener(v -> 
-            Toast.makeText(getContext(), "Notification settings coming soon", Toast.LENGTH_SHORT).show());
+        // View All Transactions (Filtered by date)
+        view.findViewById(R.id.itemTransactions).setOnClickListener(v -> 
+            Navigation.findNavController(v).navigate(R.id.action_profileFragment_to_allTransactionsFragment));
         
-        view.findViewById(R.id.itemSecurity).setOnClickListener(v -> 
-            Toast.makeText(getContext(), "Security settings coming soon", Toast.LENGTH_SHORT).show());
+        // View All Savings and Spend History
+        view.findViewById(R.id.itemHistory).setOnClickListener(v -> 
+            Navigation.findNavController(v).navigate(R.id.statsFragment));
 
         // Logout
         view.findViewById(R.id.btnLogout).setOnClickListener(v -> {

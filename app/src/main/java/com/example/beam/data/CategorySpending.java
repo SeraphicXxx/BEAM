@@ -8,4 +8,12 @@ public class CategorySpending {
         this.category = category;
         this.total = total;
     }
+
+    public double getTotal() {
+        return total;
+    }
+
+    public String getCategory() {
+        return category;
+    }
 }

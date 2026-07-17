@@ -82,8 +82,7 @@
                     android:textSize="12sp"
                     android:letterSpacing="0.2"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    android:layout_centerVertical="true" />
+                    app:layout_constraintTop_toTopOf="parent" />
 
                 <TextView
                     android:id="@+id/tvSavingsValue"
@@ -181,13 +180,13 @@
         </androidx.cardview.widget.CardView>
 
         <TextView
-            android:id="@+id/btnRecordTransaction"
+            android:id="@+id/btnViewRecord"
             android:layout_width="0dp"
             android:layout_height="54dp"
             android:layout_marginTop="32dp"
             android:background="@drawable/bg_button_gradient"
             android:gravity="center"
-            android:text="Record Transaction"
+            android:text="@string/wallet_view_savings_record"
             android:textColor="@color/white"
             android:textStyle="bold"
             app:layout_constraintEnd_toEndOf="parent"

@@ -53,28 +53,17 @@
                 android:layout_height="wrap_content"
                 android:padding="24dp">
 
-                <View
-                    android:id="@+id/ivAvatarPlaceholder"
-                    android:layout_width="80dp"
-                    android:layout_height="80dp"
-                    android:background="@drawable/bg_circle_biometric"
-                    android:backgroundTint="@color/pink_dusty"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
-
                 <TextView
                     android:id="@+id/tvUserName"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
                     android:text="User Name"
                     android:textColor="@color/text_dark"
                     android:textSize="22sp"
                     android:textStyle="bold"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/ivAvatarPlaceholder" />
+                    app:layout_constraintTop_toTopOf="parent" />
 
                 <TextView
                     android:id="@+id/tvUserEmail"
@@ -160,16 +149,16 @@
                     <View style="@style/ProfileMenuDivider" />
 
                     <TextView
-                        android:id="@+id/itemNotifications"
+                        android:id="@+id/itemTransactions"
                         style="@style/ProfileMenuItem"
-                        android:text="@string/profile_notifications" />
+                        android:text="@string/profile_view_transactions" />
 
                     <View style="@style/ProfileMenuDivider" />
 
                     <TextView
-                        android:id="@+id/itemSecurity"
+                        android:id="@+id/itemHistory"
                         style="@style/ProfileMenuItem"
-                        android:text="@string/profile_security" />
+                        android:text="@string/profile_history" />
 
                     <View style="@style/ProfileMenuDivider" />
 
